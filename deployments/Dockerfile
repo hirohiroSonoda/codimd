@@ -10,7 +10,7 @@ RUN set -xe && \
     git reset --hard && \
     git clean -fx && \
     npm install && \
-    npm run build && \
+    NODE_OPTIONS=--openssl-legacy-provider npm run build && \
     cp ./deployments/docker-entrypoint.sh ./ && \
     cp .sequelizerc.example .sequelizerc && \
     rm -rf .git .gitignore .travis.yml .dockerignore .editorconfig .babelrc .mailmap .sequelizerc.example \
